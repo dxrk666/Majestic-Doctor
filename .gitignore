@@ -1,0 +1,28 @@
+# Build directories
+build/
+build-release/
+build-x64/
+build-analyze/
+build-*/
+out/
+_deps/
+
+# IDE & editor files
+.vs/
+*.user
+*.suo
+CMakeUserPresets.json
+
+# Compiled binaries, archives, and temporary artifacts
+*.exe
+*.dll
+*.lib
+*.pdb
+*.ilk
+*.obj
+*.res
+*.zip
+*.log
+*.tmp
+__pycache__/
+*.pyc

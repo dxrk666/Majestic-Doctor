@@ -1,0 +1,96 @@
+name: Build & Verify Majestic Doctor (Windows x64)
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-x64:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure CMake (MSVC x64)
+        run: |
+          cmake -S . -B build -A x64 -DMAJESTIC_DOCTOR_BUILD_TESTS=ON
+
+      - name: Build Release x64
+        run: |
+          cmake --build build --config Release --parallel
+
+      - name: Run CTest unit tests
+        run: |
+          ctest --test-dir build -C Release --output-on-failure
+
+      - name: Verify PE Imports & Hardening (dumpbin)
+        shell: pwsh
+        run: |
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          $vsPath = & $vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          $dumpbin = Get-ChildItem -Path "$vsPath\VC\Tools\MSVC" -Recurse -Filter "dumpbin.exe" |
+            Where-Object { $_.FullName -match "Hostx64\\x64\\dumpbin\.exe$" } |
+            Select-Object -First 1 -ExpandProperty FullName
+          if (-not $dumpbin) { throw "dumpbin.exe not found" }
+
+          $exe = "build\Release\Majestic_Doctor.exe"
+          if (-not (Test-Path $exe)) { throw "Majestic_Doctor.exe not found at $exe" }
+
+          $imports = (& $dumpbin /imports $exe) | Out-String
+          Write-Host $imports
+
+          $forbiddenDlls = @(
+            "wininet.dll",
+            "winhttp.dll",
+            "ws2_32.dll",
+            "wsock32.dll",
+            "urlmon.dll",
+            "dnsapi.dll",
+            "iphlpapi.dll",
+            "vcruntime140",
+            "msvcp140",
+            "ucrtbase.dll"
+          )
+          foreach ($dll in $forbiddenDlls) {
+            if ($imports -imatch [regex]::Escape($dll)) {
+              throw "FORBIDDEN DLL IMPORT DETECTED: $dll"
+            }
+          }
+
+          $forbiddenApis = @("OpenProcess", "ReadProcessMemory")
+          foreach ($api in $forbiddenApis) {
+            if ($imports -match "\b$api\b") {
+              throw "FORBIDDEN WIN32 API IMPORT DETECTED: $api"
+            }
+          }
+
+          $headers = (& $dumpbin /headers /loadconfig $exe) | Out-String
+          Write-Host $headers
+
+          $requiredFlags = @(
+            "High Entropy Virtual Addresses",
+            "Dynamic base",
+            "NX compatible",
+            "Control Flow Guard",
+            "CET compatible",
+            "0800 Dependent Load Flag",
+            "\brepro\b"
+          )
+          foreach ($flag in $requiredFlags) {
+            if ($headers -notmatch $flag) {
+              throw "MISSING PE HARDENING FLAG: $flag"
+            }
+          }
+
+          Write-Host "PE audit passed: zero network DLLs, zero OpenProcess/ReadProcessMemory, static CRT, full PE hardening."
+
+      - name: Upload Majestic_Doctor.exe artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Majestic_Doctor-win64
+          path: build/Release/Majestic_Doctor.exe
+          if-no-files-found: error
