@@ -108,6 +108,12 @@ ctest --test-dir build -C Release --output-on-failure
 
 The single self-contained static-CRT (`/MT`) executable is generated at `build\Release\Majestic_Doctor.exe`.
 
+## Disclaimer
+
+> **Disclaimer:** **Majestic Doctor** is an independent, non-commercial community project. It is **not an official product** and is not affiliated with, endorsed by, or associated with **Majestic RP**, **Rockstar Games**, **Take-Two Interactive**, **alt:V**, **ReShade (crosire)**, **NVIDIA**, or **AMD**. All product names, logos, and trademarks are property of their respective owners.
+>
+> The utility operates strictly in **Read-Only** mode (it does not modify game files, access process memory, or provide any gameplay advantage) and is provided **"AS IS"** under the MIT License without warranties of any kind. Any manual changes made to game files or settings based on diagnostic recommendations are performed at the user's own discretion and risk.
+
 ## Security & License
 
 - Read-only guarantees, PE hardening flags, and independent `dumpbin` verification steps are documented in [SECURITY.md](SECURITY.md).
