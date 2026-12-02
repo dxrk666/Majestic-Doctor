@@ -33,12 +33,9 @@
   <img src="docs/assets/ui_en.png" alt="Majestic Doctor UI (EN)" width="880" />
 </p>
 
-<details>
-<summary>Russian UI Preview</summary>
 <p align="center">
   <img src="docs/assets/ui_ru.png" alt="Majestic Doctor UI (RU)" width="880" />
 </p>
-</details>
 
 ---
 
