@@ -137,7 +137,6 @@ cmake --build build-analyze --config Release --parallel
 - `src/core/` — чистая C++20-логика диагностики, парсеры JSON/XML, автопоиск путей, `ReportSanitizer` и форматирование отчётов (без зависимостей от ImGui и D3D11).
 - `src/app/` — интерфейс на Dear ImGui + Win32 + D3D11 с тёмной темой в стиле Majestic Studio, PerMonitorV2 DPI и переключателем языка `RU / EN` (по умолчанию `RU`).
 - `tests/test_doctor_core.cpp` — модульные и регрессионные тесты `CTest`.
-- `scripts/generate_icon.py` — скрипт генерации многоразмерной иконки [assets/majestic_doctor.ico](assets/majestic_doctor.ico).
 
 ## Дисклеймер
 
