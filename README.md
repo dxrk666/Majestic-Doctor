@@ -19,11 +19,26 @@
 <p align="center">
   <a href="README_EN.md">English Documentation</a> &bull;
   <a href="https://github.com/dxrk666/Majestic-Doctor/releases/latest">Скачать v1.0.0</a> &bull;
+  <a href="https://youtu.be/O-oFSL_-00E">YouTube Демо</a> &bull;
   <a href="SECURITY.md">Безопасность (Read-Only)</a> &bull;
   <a href="https://github.com/dxrk666/Majestic-Upscaler">Majestic Upscaler</a>
 </p>
 
 > **Строго Read-Only:** утилита **никогда** не изменяет, не удаляет и не переименовывает файлы GTA V, ReShade, alt:V или Majestic Launcher, работает без прав администратора (`asInvoker`), не подключает сетевые библиотеки и не вызывает `OpenProcess` / `ReadProcessMemory`.
+
+---
+
+## Демонстрация (YouTube)
+
+<p align="center">
+  <a href="https://youtu.be/O-oFSL_-00E" target="_blank" rel="noopener noreferrer">
+    <img src="https://img.youtube.com/vi/O-oFSL_-00E/maxresdefault.jpg" alt="Majestic Doctor v1.0.0 — YouTube Демо" width="880" />
+  </a>
+</p>
+
+<p align="center">
+  <sub>Нажмите на превью, чтобы посмотреть короткую демонстрацию (1080p 60 fps): <a href="https://youtu.be/O-oFSL_-00E">https://youtu.be/O-oFSL_-00E</a></sub>
+</p>
 
 ---
 

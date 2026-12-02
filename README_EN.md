@@ -19,11 +19,26 @@
 <p align="center">
   <a href="README.md">Русская документация</a> &bull;
   <a href="https://github.com/dxrk666/Majestic-Doctor/releases/latest">Download v1.0.0</a> &bull;
+  <a href="https://youtu.be/O-oFSL_-00E">YouTube Showcase</a> &bull;
   <a href="SECURITY.md">Security Policy</a> &bull;
   <a href="https://github.com/dxrk666/Majestic-Upscaler">Majestic Upscaler</a>
 </p>
 
 > **Strict Read-Only Contract:** Majestic Doctor **never** modifies, deletes, or renames files belonging to GTA V, ReShade, alt:V, or Majestic Launcher, runs unprivileged (`asInvoker`), links **zero** networking libraries, and never calls `OpenProcess` or `ReadProcessMemory`.
+
+---
+
+## Video Showcase
+
+<p align="center">
+  <a href="https://youtu.be/O-oFSL_-00E" target="_blank" rel="noopener noreferrer">
+    <img src="https://img.youtube.com/vi/O-oFSL_-00E/maxresdefault.jpg" alt="Majestic Doctor v1.0.0 — YouTube Showcase" width="880" />
+  </a>
+</p>
+
+<p align="center">
+  <sub>Click the preview to watch the 1080p 60 fps showcase on YouTube: <a href="https://youtu.be/O-oFSL_-00E">https://youtu.be/O-oFSL_-00E</a></sub>
+</p>
 
 ---
 

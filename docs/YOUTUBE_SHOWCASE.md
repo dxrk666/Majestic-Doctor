@@ -2,7 +2,8 @@
 
 ## Файлы демонстрации
 
-- **Готовый видеоролик:** `out/demo/Majestic_Doctor_Showcase.mp4` (`1920×1080`, `60 fps`, `H.264 High Profile (yuv420p, +faststart)` + `AAC 192 kbps, 48 kHz Stereo`, длительность `41.0 сек`, громкость `-17 LUFS / -2.0 dBTP`)
+- **Опубликованное видео на YouTube:** https://youtu.be/O-oFSL_-00E
+- **Локальный видеоролик:** `out/demo/Majestic_Doctor_Showcase.mp4` (`1920×1080`, `60 fps`, `H.264 High Profile (yuv420p, +faststart)` + `AAC 192 kbps, 48 kHz Stereo`, длительность `41.0 сек`, громкость `-17 LUFS / -2.0 dBTP`)
 - **Аудиодорожка:** тёплый dark-tech ambient саундтрек (`Am9 → Fmaj7 → Dm9 → Em7 → Am9`, LFO low-pass `1400–2150 Hz`, мягкий sub-pad `55–110 Hz`, деликатный электронный пульс, плавные fade-in `1.5 сек` и fade-out `2.5 сек`, 2-pass `loudnorm -17 LUFS / -2.0 dBTP`). При наличии файла `out/demo/custom_bgm.mp3` (или `custom_bgm.wav`) он подхватывается автоматически.
 - **Ключевые кадры (1080p PNG):** `out/demo/keyframes/`
 - **Скрипты сборки (локально):**
